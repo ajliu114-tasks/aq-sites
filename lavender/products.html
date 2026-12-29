@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-lang="zh" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>產品中心 | AQUASTAR-H2O 水之星</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-zh="產品中心 | AQUASTAR-H2O 水之星" data-title-en="Products | AQUASTAR-H2O" class="bg-[#F8F9FE] text-[#2D3436] antialiased overflow-x-hidden selection:bg-[#6C5CE7] selection:text-white relative min-h-screen flex flex-col justify-between">
+
+  <!-- Ambient Blobs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-40 -right-40 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-[#6C5CE7]/20 to-[#A29BFE]/30 blur-[130px] animate-glow"></div>
+    <div class="absolute top-[45%] -left-48 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-[#00CEC9]/18 to-[#A29BFE]/20 blur-[140px] animate-glow" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 py-1 px-1">
+          <img src="assets/images/logo-transparent.png" alt="AQUASTAR-H2O Logo" class="h-10 sm:h-11 w-auto object-contain" />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-dark/80">
+          <a href="index.html" class="hover:text-primary transition-colors"><span class="lang-zh">首頁</span><span class="lang-en">Home</span></a>
+          <a href="products.html" class="nav-link-active hover:text-primary transition-colors"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span></a>
+          <a href="solutions.html" class="hover:text-primary transition-colors"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span></a>
+          <a href="about.html" class="hover:text-primary transition-colors"><span class="lang-zh">關於我們</span><span class="lang-en">About</span></a>
+          <a href="contact.html" class="hover:text-primary transition-colors"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span></a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="glass-pill p-1 rounded-full flex items-center text-xs font-semibold shadow-sm">
+            <button id="lang-btn-zh" onclick="setLanguage('zh')" class="px-3 py-1.5 rounded-full">中文</button>
+            <button id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-full">EN</button>
+          </div>
+          <a href="contact.html" class="btn-gradient text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-md flex items-center gap-2">
+            <span class="lang-zh">預約諮詢</span><span class="lang-en">Consult</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <button onclick="toggleLanguage()" class="glass-pill px-2.5 py-1.5 rounded-full text-xs font-bold text-primary flex items-center gap-1">
+            <i class="fa-solid fa-globe text-[11px]"></i><span id="mobile-lang-label">EN</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-dark hover:text-primary">
+            <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-secondary/20 px-6 py-6 space-y-4 shadow-xl">
+      <nav class="flex flex-col space-y-2 text-base font-semibold text-dark">
+        <a href="index.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">首頁</span><span class="lang-en">Home</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="products.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl bg-primary/10 text-primary flex items-center justify-between"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span><i class="fa-solid fa-chevron-right text-xs"></i></a>
+        <a href="solutions.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="about.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">關於我們</span><span class="lang-en">About</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10 fade-up-element">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs font-bold text-primary mb-3">
+          <i class="fa-solid fa-layer-group text-xs"></i>
+          <span class="lang-zh">官方型錄全系列</span><span class="lang-en">Official Product Catalog</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-dark">
+          <span class="lang-zh">產品<span class="text-gradient">中心</span></span>
+          <span class="lang-en">Product <span class="text-gradient">Catalog</span></span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-dark/65">
+          <span class="lang-zh">依型號與應用分類，精準檢視每一款 AQUASTAR-H2O 淨水系統與濾材。</span>
+          <span class="lang-en">Browse real AQUASTAR-H2O purification systems and certified filter cartridges.</span>
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12 fade-up-element">
+        <button onclick="filterProducts('all')" data-filter="all" class="filter-tab active glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">全部產品</span><span class="lang-en">All</span>
+        </button>
+        <button onclick="filterProducts('ro')" data-filter="ro" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">廚下型 RO</span><span class="lang-en">Under-Sink RO</span>
+        </button>
+        <button onclick="filterProducts('countertop')" data-filter="countertop" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">桌上型淨水</span><span class="lang-en">Countertop</span>
+        </button>
+        <button onclick="filterProducts('wholehouse')" data-filter="wholehouse" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">全戶式淨水</span><span class="lang-en">Whole-House</span>
+        </button>
+        <button onclick="filterProducts('cartridges')" data-filter="cartridges" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">濾芯與 RO 膜</span><span class="lang-en">Cartridges & RO</span>
+        </button>
+        <button onclick="filterProducts('commercial')" data-filter="commercial" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">商業 & 工業</span><span class="lang-en">Commercial & Industrial</span>
+        </button>
+        <button onclick="filterProducts('outdoor')" data-filter="outdoor" class="filter-tab glass-pill px-5 py-2 rounded-full text-xs font-bold text-dark">
+          <span class="lang-zh">戶外淨水</span><span class="lang-en">Outdoor</span>
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1. SYSRONT-x400 -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="ro" data-inquiry-cat="residential"
+             data-model="SYSRONT-x400"
+             data-img="assets/images/product-ro-tankless.jpg"
+             data-cat-zh="廚下型 RO" data-cat-en="Under-Sink RO"
+             data-title-zh="400 GPD 無桶式逆滲透純水機" data-title-en="400 GPD Tankless RO System"
+             data-desc-zh="五道過濾搭配高效增壓泵與 Auto Flux RO 膜，每小時 63 公升無桶恆壓直出，去除超過 97% 溶解固體、鉛與餘氯。"
+             data-desc-en="5-stage tankless RO with booster pump & Auto Flux membrane delivering 63 LPH continuous pure water and >97% contaminant reduction."
+             data-spec1="Model: SYSRONT-x400" data-spec2="400 GPD (63 LPH)" data-spec3="5-Stage • 1/2&quot; I/O" data-spec4="40~80 PSI • 5-37.7°C">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/product-ro-tankless.jpg" alt="SYSRONT-x400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSRONT-x400</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">400 GPD 無桶式逆滲透純水機</span><span class="lang-en">400 GPD Tankless RO System</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">免儲水桶省空間，63 LPH 大家庭鮮活直飲。</span><span class="lang-en">No tank needed. 63 LPH continuous direct-flow purity.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">400 GPD</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">Tankless</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSRONT-x400" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 2. SYSROQC-x400 -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="ro" data-inquiry-cat="residential"
+             data-model="SYSROQC-x400"
+             data-img="assets/images/product-ro-quickchange.jpg"
+             data-cat-zh="廚下型 RO" data-cat-en="Under-Sink RO"
+             data-title-zh="400 GPD 快拆式無桶 RO 系統" data-title-en="400 GPD Quick-Change Tankless RO"
+             data-desc-zh="五道卡式快拆濾芯設計，輕轉即可替換；整合 400 GPD 高效 RO 膜與系統狀態指示燈。"
+             data-desc-en="Simple twist-and-lock 5-stage cartridges paired with 400 GPD tankless RO flow and status indicator light."
+             data-spec1="Model: SYSROQC-x400" data-spec2="400 GPD (63 LPH)" data-spec3="Quick-Change 5-Stage" data-spec4="40~80 PSI • Lead-Free Faucet">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/product-ro-quickchange.jpg" alt="SYSROQC-x400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSROQC-x400</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">400 GPD 快拆式無桶 RO 系統</span><span class="lang-en">400 GPD Quick-Change RO</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">一轉快拆換芯，結合無桶 400 GPD 高效能。</span><span class="lang-en">Easy twist-to-replace cartridges with 400 GPD output.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">Quick-Change</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">400 GPD</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSROQC-x400" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 3. SYSRO-x100 -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="ro" data-inquiry-cat="residential"
+             data-model="SYSRO-x100"
+             data-img="assets/images/product-ro-undersink.jpg"
+             data-cat-zh="廚下型 RO" data-cat-en="Under-Sink RO"
+             data-title-zh="100 GPD 經典家用 RO 純水機" data-title-en="100 GPD Household RO System"
+             data-desc-zh="標準五道儲水桶型廚下 RO 系統（15.77 LPH），標配無鉛鉻合金飲水龍頭與壓力儲水桶。"
+             data-desc-en="Classic 5-stage 100 GPD (15.77 LPH) under-sink RO system with storage tank and lead-free faucet."
+             data-spec1="Model: SYSRO-x100" data-spec2="100 GPD (15.77 LPH)" data-spec3="10&quot; x 1/4&quot; I/O" data-spec4="Includes Storage Tank">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/product-ro-undersink.jpg" alt="SYSRO-x100" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSRO-x100</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">100 GPD 經典家用 RO 純水機</span><span class="lang-en">100 GPD Household RO System</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">高性價比五道 RO，穩壓儲水、安心生飲。</span><span class="lang-en">Reliable 5-stage under-sink RO with storage tank.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">100 GPD</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-secondary/20 text-dark font-semibold">With Tank</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSRO-x100" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 4. SYSCT1A / SYSCT1B -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="countertop" data-inquiry-cat="residential"
+             data-model="SYSCT1A / SYSCT1B"
+             data-img="assets/images/product-countertop-1stage.jpg"
+             data-cat-zh="桌上型淨水" data-cat-en="Countertop"
+             data-title-zh="桌上型單道複效淨水器" data-title-en="Single-Stage Countertop Filter"
+             data-desc-zh="免插電、免鑽孔直接銜接廚房水龍頭，搭載 PP + 顆粒活性碳複效濾芯，每分鐘 3.785 公升出水，租屋族首選。"
+             data-desc-en="No electricity or sink drilling required. Double-effect PP + GAC cartridge at 1 GPM (3.785 LPM)."
+             data-spec1="Model: SYSCT1A / 1B" data-spec2="1 GPM (3.785 LPM)" data-spec3="No Power / No Drill" data-spec4="3/8&quot; • 4~6 Mo. Replace">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/product-countertop-1stage.jpg" alt="SYSCT1A" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSCT1A / 1B</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">桌上型單道複效淨水器</span><span class="lang-en">Single-Stage Countertop Filter</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">免鑽孔免插電，輕鬆濾除泥沙與氯味。</span><span class="lang-en">Zero power, no drilling—removes sediment & chlorine.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">No-Drill</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">1 GPM</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSCT1A/SYSCT1B" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 5. SYSCT2 / SYSCT3 -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="countertop" data-inquiry-cat="residential"
+             data-model="SYSCT2 / SYSCT3"
+             data-img="assets/images/product-countertop-3stage.jpg"
+             data-cat-zh="桌上型淨水" data-cat-en="Countertop"
+             data-title-zh="桌上型多道軟水淨水器 (2 / 3 道)" data-title-en="Multi-Stage Countertop Filter (2/3-Stage)"
+             data-desc-zh="免插電 2 道或 3 道桌上型系統，整合 PP、塊狀活性碳與陽離子軟水樹脂，有效降低水垢硬度並改善口感。"
+             data-desc-en="2 or 3-stage countertop filtration combining PP, carbon block, and softener resin to reduce chlorine, hardness & scale."
+             data-spec1="Model: SYSCT2 / CT3" data-spec2="1 GPM (3.785 LPM)" data-spec3="2 or 3-Stage + Softener" data-spec4="3/8&quot; PT • >3 & <50 PSI">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/product-countertop-3stage.jpg" alt="SYSCT2 / SYSCT3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSCT2 / SYSCT3</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">桌上型多道軟水淨水器</span><span class="lang-en">Multi-Stage Countertop Filter</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">2 / 3 道進階過濾，除氯兼顧軟水抑垢。</span><span class="lang-en">2/3-stage purification with scale-reducing resin.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">2/3-Stage</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-secondary/20 text-dark font-semibold">Softener</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSCT2/SYSCT3" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 6. SYSWH2 / SYSWH3 / SYSWH3G2 -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="wholehouse" data-inquiry-cat="residential"
+             data-model="SYSWH2 / WH3 / WH3G2"
+             data-img="assets/images/whole-house.jpg"
+             data-cat-zh="全戶式淨水" data-cat-en="Whole-House POE"
+             data-title-zh="全戶式多道淨水系統 (Gen 1 & Gen 2)" data-title-en="Whole-House Water Filtration (2/3-Stage)"
+             data-desc-zh="1 吋 NPT 進水口與每分鐘 56.78 公升（15 GPM）大流量，二代配備不鏽鋼防鏽支架，守護全屋飲水、烹飪、沐浴與家電管線。"
+             data-desc-en="15 GPM (56.78 LPM) POE filtration with 1&quot; NPT ports. Gen 2 features stainless steel frame and carbon block dechlorination."
+             data-spec1="SYSWH2 / WH3 / WH3G2" data-spec2="15 GPM (56.78 LPM)" data-spec3="1&quot; NPT • 30~75 PSI" data-spec4="Gen 2: Stainless Frame">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/whole-house.jpg" alt="SYSWH3G2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">SYSWH2 / WH3 / WH3G2</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">全戶式多道淨水系統</span><span class="lang-en">Whole-House POE Systems</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">15 GPM 全屋大流量，除泥沙、餘氯兼軟化水質。</span><span class="lang-en">15 GPM high-flow whole-house sediment & chlorine guard.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">15 GPM</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">1&quot; NPT</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=residential&product=SYSWH3G2全戶式淨水系統" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 7. Filter Cartridges Lineup -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="cartridges" data-inquiry-cat="service"
+             data-model="MBPP / SWPP / PTPE / CBC / CTO / GAC / RS / DB / SWG"
+             data-img="assets/images/cartridges-set.jpg"
+             data-cat-zh="濾芯與耗材" data-cat-en="Filter Cartridges"
+             data-title-zh="原廠標準 & 大胖濾芯全系列" data-title-en="Standard & Big Blue Filter Cartridges"
+             data-desc-zh="採用 FDA 與 NSF-61 等級濾材：PP 溝槽 (MBPP)、線繞 (SWPP)、摺疊 PE (PTPE)、擠壓活性碳 (CBC)、椰殼碳棒 (CTO)、GAC、軟水樹脂 (RS) 及複效濾芯 (DB/SWG)。"
+             data-desc-en="FDA & NSF-61 grade media across 10&quot; & 20&quot; Standard and Big Blue sizes: MBPP, SWPP, PTPE, CBC, CTO, GAC, RS, DB & SWG."
+             data-spec1="10&quot; & 20&quot; Std / Big Blue" data-spec2="1 / 5 / 10 μm" data-spec3="NSF-61 & FDA Grade" data-spec4="Up to 100,000 Gal (CBC)">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/cartridges-set.jpg" alt="Filter Cartridges" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">CBC / CTO / GAC / PP / RS</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">原廠標準 & 大胖濾芯系列</span><span class="lang-en">Filter Cartridge Lineup</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">10&quot; / 20&quot; 標準與 Big Blue 全規格耗材。</span><span class="lang-en">Full 10&quot; & 20&quot; Standard & Big Blue NSF/FDA cartridges.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">NSF-61</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">10&quot; / 20&quot;</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=service&product=原廠替換濾芯系列" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 8. ROM Membrane Elements -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="cartridges" data-inquiry-cat="service"
+             data-model="ROM (100 GPD / 400 GPD)"
+             data-img="assets/images/cartridges-set.jpg"
+             data-cat-zh="RO 逆滲透膜" data-cat-en="RO Membrane"
+             data-title-zh="家用 TFC 逆滲透膜元件" data-title-en="Residential TFC RO Membrane Elements"
+             data-desc-zh="採用自動化螺旋捲繞 TFC 薄膜複合技術，提供 100 GPD (378 LPD) 與 400 GPD (1,514 LPD) 規格，穩定脫鹽率高達 97%。"
+             data-desc-en="Automated spiral-wound TFC membrane delivering 97% stabilized rejection in 100 GPD (378 LPD) & 400 GPD (1,514 LPD)."
+             data-spec1="Model: ROM" data-spec2="97% Rejection Rate" data-spec3="100 / 400 GPD" data-spec4="Max 125 PSI • pH 3~10">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/water-wave.jpg" alt="ROM Membrane" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">Model: ROM</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">TFC 逆滲透膜元件</span><span class="lang-en">TFC RO Membrane Elements</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">97% 穩定脫鹽率，低壓高效造水核心。</span><span class="lang-en">97% rejection rate for low-pressure residential RO.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">97% Rejection</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">TFC Spiral</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=service&product=ROM逆滲透膜元件" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 9. Commercial & Industrial Membrane Systems -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="commercial" data-inquiry-cat="commercial"
+             data-model="MF / UF / NF / RO Custom"
+             data-img="assets/images/commercial-ro.jpg"
+             data-cat-zh="商業與工業" data-cat-en="Commercial & Industrial"
+             data-title-zh="商工客製化膜過濾系統" data-title-en="Commercial & Industrial Membrane Systems"
+             data-desc-zh="依產線與商辦需求專業設計微過濾 (MF)、超過濾 (UF)、奈米過濾 (NF) 及大型逆滲透 (RO) 系統與液體過濾規劃。"
+             data-desc-en="Custom-engineered Microfiltration (MF), Ultrafiltration (UF), Nanofiltration (NF), and RO skids tailored to plant & F&B demands."
+             data-spec1="MF / UF / NF / RO" data-spec2="Custom Plant Design" data-spec3="High Capacity" data-spec4="Turnkey Proposal">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/commercial-ro.jpg" alt="Commercial Industrial RO" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-accent">MF / UF / NF / RO</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">商工客製化膜過濾系統</span><span class="lang-en">Commercial & Industrial Systems</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">依廠房與餐飲水量客製規劃完整過濾架構。</span><span class="lang-en">Tailored MF, UF, NF & RO filtration architecture.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">Custom Engineering</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">High Flow</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=commercial&product=商工客製化膜過濾系統" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+        <!-- 10. Outdoor Portable Purifier -->
+        <div class="product-item glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between fade-up-element group"
+             data-category="outdoor" data-inquiry-cat="outdoor"
+             data-model="AQ-Outdoor UF"
+             data-img="assets/images/outdoor-purifier.jpg"
+             data-cat-zh="戶外淨水" data-cat-en="Outdoor"
+             data-title-zh="戶外便攜超濾淨水設備" data-title-en="Portable Outdoor UF Purifier"
+             data-desc-zh="免插電 0.01μm 物理超濾設計，輕量耐摔，登山露營與防災應急隨時將天然溪水過濾為潔淨飲用水。"
+             data-desc-en="Power-free 0.01μm ultrafiltration turning mountain streams into safe drinking water during camping or emergencies."
+             data-spec1="0.01 μm UF" data-spec2="Zero Power" data-spec3="Rugged & Portable" data-spec4="Outdoor / Emergency">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="assets/images/outdoor-purifier.jpg" alt="Outdoor Purifier" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 glass-pill px-3 py-1 rounded-full text-[11px] font-bold text-primary">Outdoor Series</span>
+            </div>
+            <div class="p-7 space-y-2.5">
+              <h3 class="text-xl font-bold text-dark"><span class="lang-zh">戶外便攜超濾淨水設備</span><span class="lang-en">Portable Outdoor UF Purifier</span></h3>
+              <p class="text-xs text-dark/65"><span class="lang-zh">免電力隨身淨水，戶外探險與防災應急必備。</span><span class="lang-en">Power-free 0.01μm purification anywhere outdoors.</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-semibold">0.01μm UF</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-accent/15 text-dark font-semibold">Power-Free</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7 flex gap-2.5">
+            <button onclick="openProductModal(this.closest('.product-item'))" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold"><span class="lang-zh">規格詳情</span><span class="lang-en">Specs</span></button>
+            <a href="contact.html?category=outdoor&product=戶外便攜超濾淨水設備" class="btn-gradient text-white flex-1 py-2.5 rounded-xl text-xs font-bold text-center"><span class="lang-zh">立即詢價</span><span class="lang-en">Inquire</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark/45 backdrop-blur-sm" onclick="if(event.target===this) closeProductModal()">
+    <div class="glass-card bg-white/95 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-dark hover:text-primary flex items-center justify-center shadow-md" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="modal-img" src="" alt="Product" class="w-full h-56 object-cover" />
+      <div class="p-7 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+            <span id="modal-cat-zh" class="lang-zh"></span>
+            <span id="modal-cat-en" class="lang-en"></span>
+          </span>
+          <span id="modal-model" class="text-xs font-bold text-dark/55"></span>
+        </div>
+        <h3 class="text-2xl font-black text-dark">
+          <span id="modal-title-zh" class="lang-zh"></span>
+          <span id="modal-title-en" class="lang-en"></span>
+        </h3>
+        <p class="text-sm text-dark/75 leading-relaxed">
+          <span id="modal-desc-zh" class="lang-zh"></span>
+          <span id="modal-desc-en" class="lang-en"></span>
+        </p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <span id="modal-spec1" class="text-xs px-3 py-2 rounded-xl bg-primary/10 text-primary font-semibold text-center"></span>
+          <span id="modal-spec2" class="text-xs px-3 py-2 rounded-xl bg-accent/15 text-dark font-semibold text-center"></span>
+          <span id="modal-spec3" class="text-xs px-3 py-2 rounded-xl bg-secondary/20 text-dark font-semibold text-center"></span>
+          <span id="modal-spec4" class="text-xs px-3 py-2 rounded-xl bg-primary/5 text-dark font-semibold text-center"></span>
+        </div>
+        <div class="pt-3 flex gap-3">
+          <a id="modal-inquire-btn" href="contact.html" class="btn-gradient text-white flex-1 py-3.5 rounded-2xl text-xs font-bold text-center">
+            <span class="lang-zh">索取報價與規格表</span><span class="lang-en">Request Quote & Specs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer (No old address) -->
+  <footer class="relative z-10 border-t border-secondary/20 pt-14 pb-10 bg-white/50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-secondary/15">
+        <div class="md:col-span-5 space-y-3">
+          <img src="assets/images/logo-transparent.png" alt="AQUASTAR-H2O" class="h-9 w-auto object-contain" />
+          <p class="text-xs text-dark/65 max-w-sm leading-relaxed">
+            <span class="lang-zh">Best Life Quality — 追求最佳生活品質，提供純淨飲用水是我們的承諾。</span>
+            <span class="lang-en">Best Life Quality — your quality drinking water is our commitment.</span>
+          </p>
+        </div>
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-xs font-bold text-primary uppercase tracking-widest"><span class="lang-zh">快速導覽</span><span class="lang-en">Links</span></h4>
+          <ul class="space-y-1.5 text-xs font-medium text-dark/75">
+            <li><a href="index.html" class="hover:text-primary"><span class="lang-zh">首頁</span><span class="lang-en">Home</span></a></li>
+            <li><a href="products.html" class="hover:text-primary"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span></a></li>
+            <li><a href="solutions.html" class="hover:text-primary"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span></a></li>
+            <li><a href="about.html" class="hover:text-primary"><span class="lang-zh">關於我們</span><span class="lang-en">About</span></a></li>
+            <li><a href="contact.html" class="hover:text-primary"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span></a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-primary uppercase tracking-widest"><span class="lang-zh">聯絡資訊</span><span class="lang-en">Contact</span></h4>
+          <ul class="space-y-2 text-xs text-dark/75">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-primary w-4"></i><a href="tel:+886921278823" class="hover:text-primary font-semibold">+886-921278823</a></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-primary w-4"></i><a href="mailto:service@aquastar-h2o.com" class="hover:text-primary">service@aquastar-h2o.com</a></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-primary w-4"></i><span>United States</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-dark/50 gap-2">
+        <div>&copy; <span id="year">2026</span> AQUASTAR H2O Corp. All rights reserved.</div>
+        <div><span class="lang-zh">純淨水質・專業承諾</span><span class="lang-en">Best Life Quality</span></div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

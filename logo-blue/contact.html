@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-lang="zh" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們 | AQUASTAR-H2O 水之星</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-zh="聯絡我們 | AQUASTAR-H2O 水之星" data-title-en="Contact Us | AQUASTAR-H2O" class="bg-[#F5FAFD] text-[#2D3436] antialiased overflow-x-hidden selection:bg-[#0092BC] selection:text-white relative min-h-screen flex flex-col justify-between">
+
+  <!-- Ambient Blobs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-40 -right-40 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-[#005B82]/18 to-[#56C5E5]/28 blur-[130px] animate-glow"></div>
+    <div class="absolute bottom-10 -left-48 w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-[#00B8D4]/18 to-[#56C5E5]/20 blur-[140px] animate-glow" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 py-1 px-1">
+          <img src="assets/images/logo-transparent.png" alt="AQUASTAR-H2O Logo" class="h-10 sm:h-11 w-auto object-contain" />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-dark/80">
+          <a href="index.html" class="hover:text-primary transition-colors"><span class="lang-zh">首頁</span><span class="lang-en">Home</span></a>
+          <a href="products.html" class="hover:text-primary transition-colors"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span></a>
+          <a href="solutions.html" class="hover:text-primary transition-colors"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span></a>
+          <a href="about.html" class="hover:text-primary transition-colors"><span class="lang-zh">關於我們</span><span class="lang-en">About</span></a>
+          <a href="contact.html" class="nav-link-active hover:text-primary transition-colors"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span></a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="glass-pill p-1 rounded-full flex items-center text-xs font-semibold shadow-sm">
+            <button id="lang-btn-zh" onclick="setLanguage('zh')" class="px-3 py-1.5 rounded-full">中文</button>
+            <button id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-full">EN</button>
+          </div>
+          <a href="tel:+886921278823" class="btn-gradient text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-md flex items-center gap-2">
+            <i class="fa-solid fa-phone text-[10px]"></i><span>+886-921278823</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <button onclick="toggleLanguage()" class="glass-pill px-2.5 py-1.5 rounded-full text-xs font-bold text-primary flex items-center gap-1">
+            <i class="fa-solid fa-globe text-[11px]"></i><span id="mobile-lang-label">EN</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-dark hover:text-primary">
+            <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-secondary/20 px-6 py-6 space-y-4 shadow-xl">
+      <nav class="flex flex-col space-y-2 text-base font-semibold text-dark">
+        <a href="index.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">首頁</span><span class="lang-en">Home</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="products.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="solutions.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="about.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-white/60 flex items-center justify-between"><span class="lang-zh">關於我們</span><span class="lang-en">About</span><i class="fa-solid fa-chevron-right text-xs text-primary/60"></i></a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl bg-primary/10 text-primary flex items-center justify-between"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span><i class="fa-solid fa-chevron-right text-xs"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Page Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 fade-up-element">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs font-bold text-primary mb-3">
+          <i class="fa-solid fa-envelope-open-text text-xs"></i>
+          <span class="lang-zh">專人服務</span><span class="lang-en">Get in Touch</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-dark">
+          <span class="lang-zh">聯絡<span class="text-gradient">我們</span></span>
+          <span class="lang-en">Contact <span class="text-gradient">Us</span></span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-dark/65">
+          <span class="lang-zh">留下您的需求，工程團隊將於 24 小時內回覆評估。</span>
+          <span class="lang-en">Leave your inquiry and our engineering team will reply within 24 hours.</span>
+        </p>
+      </div>
+
+      <!-- Contact Grid (No old street address exposed) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+
+        <!-- Left: Direct Info Cards -->
+        <div class="lg:col-span-5 space-y-5 flex flex-col justify-between fade-up-element">
+          <div class="glass-card p-8 rounded-3xl space-y-5">
+            <h2 class="text-xl font-bold text-dark"><span class="lang-zh">直接聯繫</span><span class="lang-en">Direct Contact</span></h2>
+
+            <a href="tel:+886921278823" class="flex items-center gap-4 p-4 rounded-2xl bg-white/60 hover:bg-white transition-all border border-secondary/20">
+              <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-lg"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <div class="text-xs font-semibold text-dark/55"><span class="lang-zh">服務專線</span><span class="lang-en">Phone</span></div>
+                <div class="text-sm font-extrabold text-dark">+886-921278823</div>
+              </div>
+            </a>
+
+            <a href="mailto:service@aquastar-h2o.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white/60 hover:bg-white transition-all border border-secondary/20">
+              <div class="w-11 h-11 rounded-2xl bg-accent/15 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div class="text-xs font-semibold text-dark/55"><span class="lang-zh">電子郵件</span><span class="lang-en">Email</span></div>
+                <div class="text-sm font-extrabold text-dark break-all">service@aquastar-h2o.com</div>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/60 border border-secondary/20">
+              <div class="w-11 h-11 rounded-2xl bg-secondary/20 text-primary flex items-center justify-center text-lg"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <div class="text-xs font-semibold text-dark/55"><span class="lang-zh">服務範圍</span><span class="lang-en">Service Area</span></div>
+                <div class="text-sm font-extrabold text-dark">United States</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/60 border border-secondary/20">
+              <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-lg"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <div class="text-xs font-semibold text-dark/55"><span class="lang-zh">服務時間</span><span class="lang-en">Hours</span></div>
+                <div class="text-sm font-extrabold text-dark">Mon - Sun 09:00 - 20:00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-pill p-6 rounded-3xl flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-shield-check"></i></div>
+            <p class="text-xs text-dark/70 leading-relaxed">
+              <span class="lang-zh">無論居家規劃、濾芯耗材採購或商業／工業客製化架構，皆由專人一對一評估。</span>
+              <span class="lang-en">One-on-one engineering support for residential, cartridge supply, and custom commercial systems.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="lg:col-span-7 fade-up-element" style="transition-delay: 150ms;">
+          <div class="glass-card p-8 sm:p-10 rounded-3xl relative h-full">
+            <h2 class="text-2xl font-bold text-dark mb-6"><span class="lang-zh">諮詢表單</span><span class="lang-en">Send an Inquiry</span></h2>
+
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold text-dark mb-1.5" for="form-name"><span class="lang-zh">姓名 *</span><span class="lang-en">Name *</span></label>
+                  <input type="text" id="form-name" required placeholder="e.g. Alex Chen" class="w-full px-4 py-3 rounded-2xl bg-white/75 border border-secondary/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-dark mb-1.5" for="form-phone"><span class="lang-zh">電話 *</span><span class="lang-en">Phone *</span></label>
+                  <input type="tel" id="form-phone" required placeholder="e.g. +1 (555) 123-4567" class="w-full px-4 py-3 rounded-2xl bg-white/75 border border-secondary/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold text-dark mb-1.5" for="form-email">Email *</label>
+                  <input type="email" id="form-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-white/75 border border-secondary/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-dark mb-1.5" for="form-category"><span class="lang-zh">諮詢項目 *</span><span class="lang-en">Category *</span></label>
+                  <select id="form-category" required class="w-full px-4 py-3 rounded-2xl bg-white/75 border border-secondary/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm">
+                    <option value="residential">Residential / RO / Whole-House</option>
+                    <option value="commercial">Commercial & Industrial</option>
+                    <option value="outdoor">Outdoor Purification</option>
+                    <option value="service">Cartridges & Maintenance</option>
+                    <option value="other">Other Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-dark mb-1.5" for="form-message"><span class="lang-zh">需求說明</span><span class="lang-en">Message</span></label>
+                <textarea id="form-message" rows="5" placeholder="Tell us about your space, model, or water filtration needs..." class="w-full px-4 py-3 rounded-2xl bg-white/75 border border-secondary/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-gradient text-white w-full py-4 rounded-2xl text-sm font-bold shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span class="lang-zh">送出諮詢</span><span class="lang-en">Submit</span>
+              </button>
+            </form>
+
+            <!-- Success Overlay -->
+            <div id="form-success" class="hidden absolute inset-0 bg-white/95 backdrop-blur-xl rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4 z-20">
+              <div class="w-16 h-16 rounded-full bg-accent/20 text-accent flex items-center justify-center text-3xl"><i class="fa-solid fa-check"></i></div>
+              <h3 class="text-2xl font-black text-dark"><span class="lang-zh">表單已送出！</span><span class="lang-en">Submitted!</span></h3>
+              <p class="text-sm text-dark/70 max-w-sm"><span class="lang-zh">水之星專員將於 24 小時內與您聯繫。</span><span class="lang-en">Our team will reach out within 24 hours.</span></p>
+              <button onclick="resetContactForm()" class="btn-outline px-6 py-2.5 rounded-2xl text-xs font-bold"><span class="lang-zh">再次填寫</span><span class="lang-en">Send Another</span></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer (No old address) -->
+  <footer class="relative z-10 border-t border-secondary/20 pt-14 pb-10 bg-white/50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-secondary/15">
+        <div class="md:col-span-5 space-y-3">
+          <img src="assets/images/logo-transparent.png" alt="AQUASTAR-H2O" class="h-9 w-auto object-contain" />
+          <p class="text-xs text-dark/65 max-w-sm leading-relaxed">
+            <span class="lang-zh">Best Life Quality — 追求最佳生活品質，提供純淨飲用水是我們的承諾。</span>
+            <span class="lang-en">Best Life Quality — your quality drinking water is our commitment.</span>
+          </p>
+        </div>
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-xs font-bold text-primary uppercase tracking-widest"><span class="lang-zh">快速導覽</span><span class="lang-en">Links</span></h4>
+          <ul class="space-y-1.5 text-xs font-medium text-dark/75">
+            <li><a href="index.html" class="hover:text-primary"><span class="lang-zh">首頁</span><span class="lang-en">Home</span></a></li>
+            <li><a href="products.html" class="hover:text-primary"><span class="lang-zh">產品中心</span><span class="lang-en">Products</span></a></li>
+            <li><a href="solutions.html" class="hover:text-primary"><span class="lang-zh">解決方案</span><span class="lang-en">Solutions</span></a></li>
+            <li><a href="about.html" class="hover:text-primary"><span class="lang-zh">關於我們</span><span class="lang-en">About</span></a></li>
+            <li><a href="contact.html" class="hover:text-primary"><span class="lang-zh">聯絡我們</span><span class="lang-en">Contact</span></a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-primary uppercase tracking-widest"><span class="lang-zh">聯絡資訊</span><span class="lang-en">Contact</span></h4>
+          <ul class="space-y-2 text-xs text-dark/75">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-primary w-4"></i><a href="tel:+886921278823" class="hover:text-primary font-semibold">+886-921278823</a></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-primary w-4"></i><a href="mailto:service@aquastar-h2o.com" class="hover:text-primary">service@aquastar-h2o.com</a></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-primary w-4"></i><span>United States</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-dark/50 gap-2">
+        <div>&copy; <span id="year">2026</span> AQUASTAR H2O Corp. All rights reserved.</div>
+        <div><span class="lang-zh">純淨水質・專業承諾</span><span class="lang-en">Best Life Quality</span></div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

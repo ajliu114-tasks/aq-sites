@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUASTAR-H2O | 官網視覺版本對比與內部評選</title>
+  <link rel="icon" type="image/png" href="lavender/assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F4F6F9;
+      color: #1E293B;
+    }
+    .view-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+    .page-btn.active {
+      background: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    iframe {
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <img src="lavender/assets/images/logo-transparent.png" alt="AQUASTAR-H2O" class="h-8 sm:h-9 w-auto object-contain" />
+        <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900">官網視覺版本對比入口頁</h1>
+          <p class="text-xs text-slate-500">Design Review Portal — 內部開會比較與投票用</p>
+        </div>
+      </div>
+
+      <!-- View Mode Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-full bg-slate-100 p-1 text-xs font-semibold">
+          <button onclick="setView('split')" data-view="split" class="view-btn active px-3.5 py-1.5 rounded-full transition">左右並排</button>
+          <button onclick="setView('lavender')" data-view="lavender" class="view-btn px-3.5 py-1.5 rounded-full text-slate-600 transition">僅看 A（薰衣草）</button>
+          <button onclick="setView('blue')" data-view="blue" class="view-btn px-3.5 py-1.5 rounded-full text-slate-600 transition">僅看 B（Logo 水藍）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Sync Selector Bar -->
+    <div class="border-t border-slate-100 bg-slate-50/90">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-slate-500 mr-1">同步切換頁面：</span>
+          <button onclick="setPage('index.html')" data-page="index.html" class="page-btn active px-3 py-1 rounded-full text-slate-600 hover:bg-slate-200/70 transition">首頁 Home</button>
+          <button onclick="setPage('products.html')" data-page="products.html" class="page-btn px-3 py-1 rounded-full text-slate-600 hover:bg-slate-200/70 transition">產品中心 Products</button>
+          <button onclick="setPage('solutions.html')" data-page="solutions.html" class="page-btn px-3 py-1 rounded-full text-slate-600 hover:bg-slate-200/70 transition">解決方案 Solutions</button>
+          <button onclick="setPage('about.html')" data-page="about.html" class="page-btn px-3 py-1 rounded-full text-slate-600 hover:bg-slate-200/70 transition">關於我們 About</button>
+          <button onclick="setPage('contact.html')" data-page="contact.html" class="page-btn px-3 py-1 rounded-full text-slate-600 hover:bg-slate-200/70 transition">聯絡我們 Contact</button>
+        </div>
+        <div class="text-slate-500 hidden md:block">
+          提示：可點擊任一版本的「開新分頁」全螢幕瀏覽或測試手機寬度
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Comparison Area -->
+  <main class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4">
+    <div id="grid-wrap" class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-full">
+
+      <!-- Version A: Lavender -->
+      <section id="panel-lavender" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#6C5CE7]/8 to-transparent">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background: linear-gradient(135deg,#6C5CE7,#0092BC,#00CEC9);">版本 A</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">數位薰衣草漸層（原版）</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#6C5CE7;"></span>
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0092BC;"></span>
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#00CEC9;"></span>
+                <span>#6C5CE7 → #0092BC → #00CEC9</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyUrl('lavender')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition">複製網址</button>
+            <a id="open-lavender" href="lavender/index.html" target="_blank" rel="noopener" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white transition" style="background:#6C5CE7;">開新分頁 ↗</a>
+          </div>
+        </div>
+        <div class="relative flex-grow min-h-[68vh]">
+          <iframe id="frame-lavender" src="lavender/index.html" class="w-full h-full min-h-[68vh] border-0" title="Version A: Digital Lavender"></iframe>
+        </div>
+      </section>
+
+      <!-- Version B: Case 1 Logo Blue -->
+      <section id="panel-blue" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#0092BC]/10 to-transparent">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background: linear-gradient(135deg,#005B82,#0092BC,#00B8D4);">版本 B</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">方案 1：官方 Logo 經典水藍漸層</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#005B82;"></span>
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0092BC;"></span>
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#00B8D4;"></span>
+                <span>#005B82 → #0092BC → #00B8D4</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyUrl('logo-blue')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition">複製網址</button>
+            <a id="open-blue" href="logo-blue/index.html" target="_blank" rel="noopener" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white transition" style="background:#0092BC;">開新分頁 ↗</a>
+          </div>
+        </div>
+        <div class="relative flex-grow min-h-[68vh]">
+          <iframe id="frame-blue" src="logo-blue/index.html" class="w-full h-full min-h-[68vh] border-0" title="Version B: Logo Cerulean Blue"></iframe>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast + Footer Note -->
+  <footer class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pb-5 pt-1 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <div>AQUASTAR-H2O 內部設計評選頁（靜態展示；如需線上統計票數，可直接搭配 Google 表單或群組投票使用）</div>
+    <div id="copy-toast" class="hidden px-3 py-1 rounded-full bg-slate-900 text-white font-semibold">已複製連結！</div>
+  </footer>
+
+  <script>
+    let currentPage = 'index.html';
+
+    function setView(mode) {
+      const wrap = document.getElementById('grid-wrap');
+      const pLav = document.getElementById('panel-lavender');
+      const pBlue = document.getElementById('panel-blue');
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        const active = btn.dataset.view === mode;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+
+      if (mode === 'split') {
+        wrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4 h-full';
+        pLav.classList.remove('hidden');
+        pBlue.classList.remove('hidden');
+      } else if (mode === 'lavender') {
+        wrap.className = 'grid grid-cols-1 gap-4 h-full';
+        pLav.classList.remove('hidden');
+        pBlue.classList.add('hidden');
+      } else {
+        wrap.className = 'grid grid-cols-1 gap-4 h-full';
+        pLav.classList.add('hidden');
+        pBlue.classList.remove('hidden');
+      }
+    }
+
+    function setPage(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
+      });
+      document.getElementById('frame-lavender').src = 'lavender/' + page;
+      document.getElementById('frame-blue').src = 'logo-blue/' + page;
+      document.getElementById('open-lavender').href = 'lavender/' + page;
+      document.getElementById('open-blue').href = 'logo-blue/' + page;
+    }
+
+    function copyUrl(folder) {
+      const base = window.location.href.replace(/\/[^\/]*$/, '/');
+      const full = base + folder + '/' + currentPage;
+      navigator.clipboard.writeText(full).then(() => {
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>
