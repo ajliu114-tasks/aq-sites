@@ -4,16 +4,16 @@
    ======================================================== */
 
 :root {
-  --primary: #6C5CE7;
-  --secondary: #A29BFE;
-  --accent: #00CEC9;
-  --brand-blue: #0092BC;
-  --bg: #F8F9FE;
+  --primary: #0092BC;
+  --secondary: #56C5E5;
+  --accent: #00B8D4;
+  --brand-blue: #005B82;
+  --bg: #F5FAFD;
   --dark: #2D3436;
 }
 
 body {
-  background-color: #F8F9FE;
+  background-color: #F5FAFD;
   color: #2D3436;
   font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -26,16 +26,16 @@ html[data-lang="en"] .lang-zh {
   display: none !important;
 }
 
-/* Gradient Text utilities */
+/* Gradient Text utilities — Case 1: Official Logo Cerulean */
 .text-gradient {
-  background: linear-gradient(135deg, #6C5CE7 0%, #0092BC 50%, #00CEC9 100%);
+  background: linear-gradient(135deg, #005B82 0%, #0092BC 55%, #00B8D4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-purple {
-  background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+  background: linear-gradient(135deg, #005B82 0%, #0092BC 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -43,11 +43,11 @@ html[data-lang="en"] .lang-zh {
 
 /* Glassmorphism Styles */
 .glass-card {
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 10px 30px -5px rgba(108, 92, 231, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -5px rgba(0, 146, 188, 0.08);
 }
 
 .glass-card-hover {
@@ -55,35 +55,35 @@ html[data-lang="en"] .lang-zh {
 }
 .glass-card-hover:hover {
   transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(162, 155, 254, 0.65);
-  box-shadow: 0 24px 48px -10px rgba(108, 92, 231, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(86, 197, 229, 0.65);
+  box-shadow: 0 24px 48px -10px rgba(0, 146, 188, 0.16);
 }
 
 .glass-nav {
-  background: rgba(248, 249, 254, 0.8);
+  background: rgba(245, 250, 253, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(162, 155, 254, 0.18);
+  border-bottom: 1px solid rgba(0, 146, 188, 0.14);
   transition: all 0.3s ease;
 }
 
 .glass-nav.scrolled {
-  background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(162, 155, 254, 0.32);
-  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 146, 188, 0.28);
+  box-shadow: 0 10px 30px -10px rgba(0, 146, 188, 0.1);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(162, 155, 254, 0.32);
+  border: 1px solid rgba(0, 146, 188, 0.24);
 }
 
 /* Active Nav Link */
 .nav-link-active {
-  color: #6C5CE7 !important;
+  color: #0092BC !important;
   font-weight: 700;
   position: relative;
 }
@@ -95,7 +95,7 @@ html[data-lang="en"] .lang-zh {
   right: 0;
   height: 2.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #6C5CE7, #0092BC, #00CEC9);
+  background: linear-gradient(90deg, #005B82, #0092BC, #00B8D4);
 }
 
 /* Floating keyframes */
@@ -141,27 +141,27 @@ html[data-lang="en"] .lang-zh {
 
 /* Interactive button styles */
 .btn-gradient {
-  background: linear-gradient(135deg, #6C5CE7 0%, #0092BC 55%, #00CEC9 100%);
+  background: linear-gradient(135deg, #005B82 0%, #0092BC 55%, #00B8D4 100%);
   background-size: 200% auto;
   transition: all 0.4s ease;
 }
 .btn-gradient:hover {
   background-position: right center;
-  box-shadow: 0 12px 28px -4px rgba(108, 92, 231, 0.42);
+  box-shadow: 0 12px 28px -4px rgba(0, 146, 188, 0.42);
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(108, 92, 231, 0.3);
-  color: #6C5CE7;
+  border: 1px solid rgba(0, 146, 188, 0.35);
+  color: #0092BC;
   transition: all 0.3s ease;
 }
 .btn-outline:hover {
-  background: #6C5CE7;
+  background: #0092BC;
   color: #ffffff;
-  border-color: #6C5CE7;
-  box-shadow: 0 10px 25px -3px rgba(108, 92, 231, 0.25);
+  border-color: #0092BC;
+  box-shadow: 0 10px 25px -3px rgba(0, 146, 188, 0.25);
   transform: translateY(-2px);
 }
 
@@ -170,8 +170,8 @@ html[data-lang="en"] .lang-zh {
   transition: all 0.3s ease;
 }
 .filter-tab.active, .spotlight-tab.active {
-  background: linear-gradient(135deg, #6C5CE7 0%, #0092BC 60%, #00CEC9 100%);
+  background: linear-gradient(135deg, #005B82 0%, #0092BC 55%, #00B8D4 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 20px -4px rgba(108, 92, 231, 0.35);
+  box-shadow: 0 8px 20px -4px rgba(0, 146, 188, 0.35);
 }

@@ -8,11 +8,11 @@ if (typeof tailwind !== 'undefined') {
     theme: {
       extend: {
         colors: {
-          primary: '#6C5CE7',
-          secondary: '#A29BFE',
-          accent: '#00CEC9',
-          brandBlue: '#0092BC',
-          lavenderBg: '#F8F9FE',
+          primary: '#0092BC',
+          secondary: '#56C5E5',
+          accent: '#00B8D4',
+          brandBlue: '#005B82',
+          lavenderBg: '#F5FAFD',
           dark: '#2D3436',
         },
         fontFamily: {
