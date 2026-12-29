@@ -5,3 +5,9 @@ desktop.ini
 # IDE
 .vscode/
 .idea/
+
+# Raw source assets & catalog PDF (kept locally only)
+AQ Logo/
+AQ Marketing Images/
+AQ Product Images/
+AQUASTAR-H2O products cataloge.pdf
