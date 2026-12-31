@@ -1,5 +1,5 @@
 /* ========================================================
-   AQUASTAR-H2O (水之星) — Shared JavaScript
+   AQUASTAR-H2O (水恆星) — Shared JavaScript
    ======================================================== */
 
 // 1. Tailwind Theme Config
@@ -30,12 +30,12 @@ if (typeof tailwind !== 'undefined') {
 
 // 2. Language Toggle with localStorage persistence
 function getSavedLanguage() {
-  return localStorage.getItem('aquastar_lang') || 'zh';
+  return localStorage.getItem('aquastar_lang_v2') || 'en';
 }
 
 function setLanguage(lang) {
   document.documentElement.setAttribute('data-lang', lang);
-  localStorage.setItem('aquastar_lang', lang);
+  localStorage.setItem('aquastar_lang_v2', lang);
   updateLanguageUI(lang);
 }
 
